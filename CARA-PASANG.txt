@@ -1,0 +1,36 @@
+BUKU TUNAI BULANAN — cara kongsi dengan keluarga
+================================================
+
+1) LETAK DI INTERNET (sekali sahaja, oleh anda)
+   GitHub Pages (percuma):
+   - Daftar akaun di github.com
+   - Buat repository baharu (Public), contohnya "cashbook"
+   - "Add file" > "Upload files" > seret SEMUA fail dalam folder ini
+     (index.html, sw.js, manifest.webmanifest, folder icons)
+   - Settings > Pages > Branch: main > Save
+   - Tunggu 1-2 minit. Pautan: https://NAMA-ANDA.github.io/cashbook/
+
+2) HANTAR PAUTAN itu ke grup WhatsApp keluarga.
+   Keluarga TIDAK perlu daftar, log masuk atau melanggan.
+
+3) PASANG
+   Android (Chrome): buka pautan > ketik "Pasang" / menu ⋮ > "Tambah ke skrin utama"
+   iPhone (Safari):  buka pautan > butang Kongsi > "Tambah ke Skrin Utama"
+
+4) BUANG (uninstall)
+   Android: tekan lama ikon > "Nyahpasang" / "Uninstall"
+   iPhone:  tekan lama ikon > "Buang Aplikasi" > "Padam"
+   PENTING: membuang aplikasi memadam rekod pada telefon itu.
+   Buat sandaran dulu: Ubah suai laman utama > Sandarkan rekod.
+
+Rekod setiap orang disimpan pada telefon masing-masing sahaja (peribadi).
+Bahasa: English, Bahasa Melayu, 中文, தமிழ்.
+
+------------------------------------------------
+ENGLISH, short version
+1) Upload all files in this folder to GitHub Pages (or any static web host).
+2) Send the link to your family. No sign-up, no login.
+3) Install: Android Chrome > Install / Add to Home screen.
+   iPhone Safari > Share > Add to Home Screen.
+4) Uninstall: long-press the icon > Remove/Uninstall.
+   This deletes that phone's records, so back up first (Customize home > Back up records).
