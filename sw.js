@@ -1,4 +1,4 @@
-const C='cashflow-v7';
+const C='cashflow-v8';
 const SHELL=['./','index.html','app/','app/index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/sc-in.png','icons/sc-out.png','icons/sc-year.png','shots/s1.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
