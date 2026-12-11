@@ -165,9 +165,36 @@ footer .brand{font-size:16px}footer .brand img{width:28px;height:28px;border-rad
 /* responsive */
 @media (max-width:980px){.feat{grid-template-columns:repeat(2,1fr)}.shots{grid-template-columns:repeat(2,1fr)}.inst{grid-template-columns:1fr}.ibox{position:relative;top:0}}
 @media (max-width:860px){nav.links{display:none}.hgrid{grid-template-columns:1fr;gap:36px}.hero{padding:28px 0 56px}.stage{margin-top:8px}}
-@media (max-width:560px){.feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html:lang(ta) .feat{grid-template-columns:1fr}.fc{padding:16px;border-radius:18px}.fc .ic{width:40px;height:40px;margin-bottom:12px}.fc h3{font-size:15px}.fc p{font-size:13.5px}
- .ctas .btn{flex:1 1 100%}.top .open{display:none}.shots{gap:14px}.shot p{font-size:14px}section.s{padding:64px 0}.chip{font-size:13px;padding:8px 12px}.chip .dot{width:30px;height:30px}.chip.c1{left:0}.chip.c2{right:0}.chip.c3{left:4px}
- .ibox{padding:26px}.end{border-radius:24px;padding:56px 20px}.tabs button{padding:0 12px}}
+.dots{display:none}
+@media (max-width:560px){
+ .hero{padding:22px 0 44px}.hero h1{font-size:clamp(34px,10vw,42px);margin:14px 0}
+ .lead{font-size:16.5px;margin-bottom:22px}
+ .ctas{gap:10px}.ctas .btn{flex:1 1 100%;height:54px}
+ .badges{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:20px}
+ .hgrid{gap:28px}.hero .phone{width:min(228px,60vw)}
+ .chip{font-size:12.5px;padding:7px 11px 7px 7px;border-radius:14px;gap:8px}.chip small{font-size:11px}.chip .dot{width:28px;height:28px;border-radius:9px;font-size:16px}
+ .chip.c1{left:0;top:9%}.chip.c2{right:0;top:46%}.chip.c3{display:none}
+ section.s{padding:56px 0}.s h2{font-size:clamp(26px,7.4vw,32px)}.sub{font-size:16px;margin-top:10px}.kick{font-size:12px;margin-bottom:8px}
+ .feat{grid-template-columns:1fr;gap:0;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+ .fc{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:16px 18px;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none}
+ .fc:last-child{border-bottom:0}.fc:hover{transform:none;box-shadow:none}
+ .fc .ic{grid-row:1/3;width:44px;height:44px;margin:0;border-radius:13px}.fc .ic svg{width:22px;height:22px}
+ .fc h3{font-size:16px;margin:1px 0 3px}.fc p{font-size:14.5px;line-height:1.5}
+ .shots{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:28px -20px 0;padding:10px 20vw 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .shots::-webkit-scrollbar{display:none}
+ .shot.rv{flex:0 0 60vw;scroll-snap-align:center;margin:0!important;opacity:1;transform:none;transition:transform .35s,opacity .35s}.shot.rv:not(.cur){transform:scale(.9);opacity:.55}
+ .shot p{font-size:14px;margin-top:12px}
+ .dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:#c9d6e5;transition:width .3s,background .3s}.dots button.on{width:22px;background:var(--navy)}
+ .ibox{display:none}
+ .tabs{display:grid;width:100%;margin:22px 0 16px}.tabs button{padding:0 6px;font-size:14px}
+ ol.steps{gap:10px}ol.steps li{grid-template-columns:34px 1fr;gap:12px;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+ ol.steps li::before{width:34px;height:34px;border-radius:10px;font-size:14px}
+ .note{font-size:14px;padding:14px;margin-top:16px}
+ .faq{margin-top:28px;gap:10px}details{padding:0 16px;border-radius:16px}summary{font-size:15.5px;padding:16px 0}details p{font-size:15px}
+ .end{border-radius:24px;padding:48px 20px}.end img{width:76px;height:76px;border-radius:20px;margin-bottom:18px}.end p{font-size:16px;margin-bottom:22px}
+ .top .open{display:none}.top .wrap{height:62px}
+ footer .wrap{justify-content:center;text-align:center;flex-direction:column}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -230,6 +257,7 @@ footer .brand{font-size:16px}footer .brand img{width:28px;height:28px;border-rad
     <figure class="shot rv" style="--d:2;margin:0"><div class="phone"><img src="shots/s3.webp" alt="" loading="lazy" width="390" height="844"></div><p data-t="s3"></p></figure>
     <figure class="shot rv" style="--d:3;margin-left:0;margin-right:0;margin-bottom:0"><div class="phone"><img src="shots/s4.webp" alt="" loading="lazy" width="390" height="844"></div><p data-t="s4"></p></figure>
   </div>
+  <div class="dots" id="sdots"></div>
 </div></section>
 
 <section class="s" id="install"><div class="wrap inst">
@@ -330,6 +358,10 @@ $('#yr').textContent=new Date().getFullYear();
 apply();
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(e=>io.observe(e));
+const sh=$('.shots'),fig=[...sh.children],dots=$('#sdots');dots.innerHTML=fig.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join('');
+const cur=()=>{const c=sh.scrollLeft+sh.clientWidth/2;let k=0,b=1e9;fig.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<b){b=d;k=i}});fig.forEach((f,i)=>f.classList.toggle('cur',i===k));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
+sh.addEventListener('scroll',()=>requestAnimationFrame(cur),{passive:true});addEventListener('resize',cur);cur();
+dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){const f=fig[i];sh.scrollTo({left:f.offsetLeft-(sh.clientWidth-f.offsetWidth)/2,behavior:'smooth'})}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
