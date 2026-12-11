@@ -488,6 +488,30 @@ label.setrow{cursor:pointer}
 .tbtns{display:flex;align-items:center;gap:8px}.tbtns .sp{flex:1}.tbtns .save{flex:none;width:auto;height:44px;padding:0 20px;font-size:16px}.tbtns .ghost{height:44px}
 #tour.bye{animation:spAuto .3s forwards}
 @media (prefers-reduced-motion:reduce){#splash .arr,#splash .coin,#splash b,#splash .spb,#splash .spb i,#splash small,body.enter .band,body.enter main,.tcard.in,.tspot::after{animation:none!important}.tspot,.tcard{transition:none}}
+
+#views{display:none!important}
+.mon .lab.pick{white-space:nowrap;max-width:calc(100vw - 132px);overflow:hidden}.mon .lab.pick #mlt{overflow:hidden;text-overflow:ellipsis}
+.mon .lab.pick{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 16px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.08);border-radius:999px}
+.mon .lab .chev{width:18px;height:18px;opacity:.85;transition:transform .3s}.mon .lab:active .chev{transform:translateY(2px)}
+.grid{gap:16px}.col{gap:16px}
+#vMonth .blk,#vDay .card,#vYear .side>.sec,#vYear>section:not(.side),#vRange>.col>section:not(.calcard),#vRange .calcard{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--rule);border-radius:22px;padding:18px 16px;box-shadow:0 1px 2px rgb(0 0 0/.03),0 8px 24px -16px rgb(0 0 0/.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#vYear .side{display:grid;gap:16px;align-content:start}#vYear .side>.sec{margin-top:0}
+#vMonth .blk .sh,#vDay .card .sh{margin-bottom:12px}
+.salc .sal0,#dbud .sal0{border:0;padding:0}
+.allhid{border:1px dashed var(--rule);border-radius:22px;padding:18px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border:0;border-radius:14px;background:none;position:relative;transition:background .25s,color .25s,transform .2s}
+.wd .wn{font-size:12px;color:var(--mute);font-weight:600}.wd b{font:600 17px Sora,var(--xf),sans-serif}
+.wd i{display:block;width:6px;height:28px;border-radius:3px;background:var(--pan);position:relative;overflow:hidden}.wd i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--red);border-radius:3px;opacity:.75;transition:height .5s cubic-bezier(.3,.9,.3,1)}
+.wd small{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wd.td b{color:var(--sl)}.wd.on{background:var(--ink);color:var(--bg)}.wd.on .wn,.wd.on small{color:color-mix(in srgb,var(--bg) 75%,transparent)}.wd.on b{color:var(--bg)}
+.wd:disabled{opacity:.35;cursor:default}.wd:not(:disabled):not(.on):active{transform:scale(.94)}
+.vopts{display:grid;gap:8px;margin:8px 0 6px}
+.vo{display:grid;grid-template-columns:44px 1fr 24px;gap:14px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--card);transition:border-color .2s,background .2s,transform .2s}
+.vo span:nth-child(2){display:flex;flex-direction:column}.vo b{font-size:16px}.vo small{color:var(--mute);font-size:13.5px}
+.vo .ci{width:44px;height:44px}.vo .vday{font:700 17px Sora,var(--xf),sans-serif}
+.vo .ok{opacity:0;color:var(--sl);transition:opacity .2s}.vo.on{border-color:var(--sl);background:color-mix(in srgb,var(--sl) 8%,var(--card))}.vo.on .ok{opacity:1}
+.vo:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -538,10 +562,11 @@ label.setrow{cursor:pointer}
   <div class="wrap">
     <div class="top"><h1 class="sora" data-t="title">Monthly cash book</h1>
       <button class="sw lang" id="langBtn" data-ta="langBtn">EN</button>
+      <button class="sw" id="viewBtn" data-ta="viewBtn"><svg class="ico"><use href="#i-calendar"/></svg></button>
       <button class="sw" id="custom" data-ta="custom"><svg class="ico"><use href="#i-sliders"/></svg></button>
       <button class="sw" id="theme" data-ta="theme"><svg class="ico"><use href="#i-palette"/></svg></button></div>
     <div class="seg views" id="views"><button type="button" data-v="month" class="on" data-t="month">Month</button><button type="button" data-v="year" data-t="yearV">Year</button><button type="button" data-v="range" data-t="range">Range</button></div>
-    <div class="mon"><button class="nav" id="prev">‹</button><button class="lab sora" id="mlabel"></button><button class="nav" id="next">›</button></div>
+    <div class="mon"><button class="nav" id="prev">‹</button><button class="lab sora pick" id="mlabel" aria-haspopup="dialog"><span id="mlt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nav" id="next">›</button></div>
     <div class="hero" id="hero">
       <div>
         <div class="hlab" id="netlbl"></div>
@@ -575,6 +600,15 @@ label.setrow{cursor:pointer}
   </div>
   <div class="col" id="colB"></div>
   <div class="allhid" id="allhid" hidden><b data-t="allHidB"></b><span data-t="allHid"></span></div>
+</main>
+
+<main class="wrap grid one" id="vDay" hidden>
+  <div class="col">
+    <section class="card"><div class="wk" id="wk"></div></section>
+    <section class="card" id="dbud"><div class="sh"><h2 class="sora" data-t="dBudT"></h2></div><div id="dbudv"></div></section>
+    <section class="card"><div class="sh"><h2 class="sora" id="dallocH"></h2></div><div id="dalloc"></div></section>
+    <section class="card"><div class="sh"><h2 class="sora" data-t="entries"></h2></div><div id="dlist"></div></section>
+  </div>
 </main>
 
 <main class="wrap grid" id="vYear" hidden>
@@ -657,6 +691,12 @@ label.setrow{cursor:pointer}
   <p class="note ok" id="appSt" hidden data-t="installed"></p>
   <div class="appb"><button type="button" class="ghost" id="appInst"><svg class="ico"><use href="#i-plus"/></svg><span data-t="inst_b"></span></button><button type="button" class="ghost" id="bkBtn"><svg class="ico"><use href="#i-down"/></svg><span data-t="backup"></span></button><label class="ghost upl"><svg class="ico"><use href="#i-upload"/></svg><span data-t="restore"></span><input type="file" id="rsFile" accept="application/json,.json"></label><button type="button" class="ghost" id="tourBtn"><svg class="ico"><use href="#i-flag"/></svg><span data-t="tourBtn"></span></button><button type="button" class="ghost danger" id="rsAll"><svg class="ico"><use href="#i-none"/></svg><span data-t="resetAll"></span></button></div>
   <div class="acts"><button type="button" class="ghost" id="hreset" style="height:52px" data-t="reset"></button><button type="button" class="save" id="hdone" data-t="done"></button></div>
+</div></div>
+
+<div class="veil" id="vveil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vh">
+  <div class="grab"></div>
+  <h2 id="vh" class="sora" data-t="viewT"></h2>
+  <div class="vopts" id="vopts"></div>
 </div></div>
 
 <div class="veil" id="sveil"><form class="sheet" id="ssheet" role="dialog" aria-modal="true" aria-labelledby="sh2" novalidate>
@@ -806,6 +846,10 @@ Object.assign(T.en,{"salT": "Salary balance", "salOf": "of {s} salary · {p}% sp
 Object.assign(T.ms,{"salT": "Baki gaji", "salOf": "daripada gaji {s} · {p}% dibelanjakan", "salOver": "Berbelanja {a} melebihi gaji", "salDay": "Kira-kira {a} sehari untuk {n} hari lagi", "salDay1": "Kira-kira {a} untuk baki hari ini", "salSet": "Tetapkan gaji", "salEdit": "Edit", "salEmptyT": "Jejak gaji anda", "salEmptyD": "Masukkan gaji bulanan untuk melihat baki selepas berbelanja.", "salSheet": "Gaji bulanan", "salSheetD": "Gaji bersih yang anda terima setiap bulan. Perbelanjaan bulan ini ditolak daripadanya untuk menunjukkan baki.", "salAmt": "Jumlah gaji", "payday": "Hari gaji", "paydayD": "Tarikh gaji masuk setiap bulan", "autoSal": "Masukkan gaji ke wang masuk pada hari gaji", "autoSalD": "Tak perlu masukkan setiap bulan", "salRm": "Buang gaji", "salSave": "Simpan gaji", "tSal": "Gaji disimpan", "tSalRm": "Gaji dibuang", "autoNote": "Gaji (auto)", "o_salary": "Baki gaji", "o_salaryD": "Baki gaji anda bulan ini", "salRow": "Gaji bulanan", "notSet": "Belum ditetapkan", "tAutoSal": "Gaji {a} dimasukkan ke wang masuk", "resetAll": "Set semula semua data", "rsT": "Set semula semua data?", "rsD": "Ini akan memadam semua rekod, had dan gaji anda pada telefon ini. Bahasa, mata wang dan tema dikekalkan. Tindakan ini tidak boleh dibuat asal, jadi buat sandaran dahulu jika mahu simpan.", "rsGo": "Set semula semua", "tResetAll": "Semua data dikosongkan", "tourBtn": "Tunjuk tutorial semula", "tSkip": "Langkau", "tPrev": "Kembali", "tNext": "Seterusnya", "tDone": "Jom mula", "tStep": "{i} daripada {n}", "tw_t": "Selamat datang ke Cash Flow", "tw_d": "Jejak wang masuk dan keluar setiap bulan. Jom tengok cara guna, 30 saat sahaja.", "t1_t": "Gaji anda", "t1_d": "Tetapkan gaji bulanan untuk melihat baki selepas berbelanja dan berapa boleh dibelanjakan sehari.", "t2_t": "Tambah wang masuk dan keluar", "t2_d": "Ketik Wang masuk bila dapat duit, Wang keluar bila berbelanja. Pilih kumpulan dan kategori, kemudian simpan.", "t3_t": "Ringkasan bulan anda", "t3_d": "Lihat baki bulan ini dan berapa banyak pendapatan digunakan oleh setiap kumpulan.", "t4_t": "Bulan, tahun atau julat", "t4_d": "Tukar paparan untuk lihat setahun atau pilih tarikh dari kalendar. Leret kiri atau kanan untuk tukar bulan.", "t5_t": "Ubah ikut citarasa", "t5_d": "Tukar bahasa, gaji, bahagian dan tema di sini. Anda juga boleh buat sandaran atau set semula semua data."});
 Object.assign(T.zh,{"salT": "工资余额", "salOf": "工资 {s} · 已花 {p}%", "salOver": "比工资多花了 {a}", "salDay": "接下来 {n} 天，每天约 {a}", "salDay1": "今天余下可用约 {a}", "salSet": "设定工资", "salEdit": "编辑", "salEmptyT": "追踪你的工资", "salEmptyD": "输入每月工资，看看花费后还剩多少。", "salSheet": "每月工资", "salSheetD": "每月实际到手的工资。本月支出会从中扣除，显示剩余金额。", "salAmt": "工资金额", "payday": "发薪日", "paydayD": "每月几号发工资", "autoSal": "发薪日自动记入收入", "autoSalD": "不用每个月手动输入", "salRm": "移除工资", "salSave": "保存工资", "tSal": "工资已保存", "tSalRm": "工资已移除", "autoNote": "工资（自动）", "o_salary": "工资余额", "o_salaryD": "本月工资还剩多少", "salRow": "每月工资", "notSet": "未设定", "tAutoSal": "已把工资 {a} 记入收入", "resetAll": "重置所有数据", "rsT": "要重置所有数据吗？", "rsD": "这会删除这部手机上的所有记录、限额和工资。语言、货币和主题会保留。此操作无法撤销，如需保留请先备份。", "rsGo": "全部重置", "tResetAll": "所有数据已清除", "tourBtn": "再看一次教程", "tSkip": "跳过", "tPrev": "上一步", "tNext": "下一步", "tDone": "开始使用", "tStep": "{i}/{n}", "tw_t": "欢迎使用 Cash Flow", "tw_d": "记录每个月的收入和支出。花 30 秒快速了解一下吧。", "t1_t": "你的工资", "t1_d": "设定每月工资，就能看到花费后还剩多少，以及每天大约可以花多少。", "t2_t": "记录收入和支出", "t2_d": "收到钱时点“收入”，花钱时点“支出”。选好组别和类别，然后保存。", "t3_t": "本月概览", "t3_d": "查看本月余额，以及每个组别用了多少收入。", "t4_t": "按月、按年或任意时段", "t4_d": "切换查看全年，或用日历选日期。左右滑动可切换月份。", "t5_t": "个性化设置", "t5_d": "在这里更改语言、工资、显示板块和主题，也可以备份记录或重置所有数据。"});
 Object.assign(T.ta,{"salT": "சம்பள இருப்பு", "salOf": "{s} சம்பளத்தில் · {p}% செலவு", "salOver": "சம்பளத்தை விட {a} அதிகம் செலவு", "salDay": "அடுத்த {n} நாட்களுக்கு நாளொன்றுக்கு சுமார் {a}", "salDay1": "இன்றைய மீதிக்கு சுமார் {a}", "salSet": "சம்பளத்தை அமை", "salEdit": "திருத்து", "salEmptyT": "உங்கள் சம்பளத்தைக் கண்காணியுங்கள்", "salEmptyD": "செலவுக்குப் பிறகு எவ்வளவு மீதம் என்று பார்க்க மாதச் சம்பளத்தை உள்ளிடுங்கள்.", "salSheet": "மாதச் சம்பளம்", "salSheetD": "ஒவ்வொரு மாதமும் நீங்கள் கையில் பெறும் சம்பளம். இந்த மாதச் செலவு அதிலிருந்து கழிக்கப்பட்டு மீதம் காட்டப்படும்.", "salAmt": "சம்பளத் தொகை", "payday": "சம்பள நாள்", "paydayD": "ஒவ்வொரு மாதமும் சம்பளம் வரும் தேதி", "autoSal": "சம்பள நாளில் தானாக வரவில் சேர்", "autoSalD": "ஒவ்வொரு மாதமும் உள்ளிடத் தேவையில்லை", "salRm": "சம்பளத்தை அகற்று", "salSave": "சம்பளத்தைச் சேமி", "tSal": "சம்பளம் சேமிக்கப்பட்டது", "tSalRm": "சம்பளம் அகற்றப்பட்டது", "autoNote": "சம்பளம் (தானியங்கி)", "o_salary": "சம்பள இருப்பு", "o_salaryD": "இந்த மாதம் சம்பளத்தில் மீதமுள்ளது", "salRow": "மாதச் சம்பளம்", "notSet": "அமைக்கப்படவில்லை", "tAutoSal": "சம்பளம் {a} வரவில் சேர்க்கப்பட்டது", "resetAll": "எல்லாத் தரவையும் மீட்டமை", "rsT": "எல்லாத் தரவையும் மீட்டமைக்கவா?", "rsD": "இந்தத் தொலைபேசியில் உள்ள எல்லாப் பதிவுகள், வரம்புகள், சம்பளம் நீக்கப்படும். மொழி, நாணயம், தீம் அப்படியே இருக்கும். இதைத் திரும்பப் பெற முடியாது, எனவே வேண்டுமானால் முதலில் காப்புப்பிரதி எடுங்கள்.", "rsGo": "எல்லாவற்றையும் மீட்டமை", "tResetAll": "எல்லாத் தரவும் அழிக்கப்பட்டது", "tourBtn": "பயிற்சியை மீண்டும் காட்டு", "tSkip": "தவிர்", "tPrev": "பின்", "tNext": "அடுத்து", "tDone": "தொடங்குவோம்", "tStep": "{i} / {n}", "tw_t": "Cash Flow க்கு வரவேற்கிறோம்", "tw_d": "ஒவ்வொரு மாதமும் வரவு, செலவைக் கண்காணியுங்கள். 30 வினாடி சுற்றுப்பார்வை பார்ப்போம்.", "t1_t": "உங்கள் சம்பளம்", "t1_d": "மாதச் சம்பளத்தை அமைத்தால், செலவுக்குப் பிறகு மீதமும் நாளொன்றுக்கு எவ்வளவு செலவிடலாம் என்பதும் தெரியும்.", "t2_t": "வரவு, செலவைச் சேருங்கள்", "t2_d": "பணம் வந்தால் \"வரவு\", செலவு செய்தால் \"செலவு\" தட்டுங்கள். குழுவையும் வகையையும் தேர்ந்தெடுத்துச் சேமியுங்கள்.", "t3_t": "உங்கள் மாதம் ஒரே பார்வையில்", "t3_d": "இந்த மாத இருப்பையும் ஒவ்வொரு குழுவும் எவ்வளவு வருமானத்தைப் பயன்படுத்தியது என்பதையும் பாருங்கள்.", "t4_t": "மாதம், ஆண்டு அல்லது எந்தக் காலமும்", "t4_d": "முழு ஆண்டைப் பார்க்க அல்லது நாட்காட்டியில் தேதிகளைத் தேர்ந்தெடுக்கப் பார்வையை மாற்றுங்கள். மாதம் மாற்ற இடம் அல்லது வலமாகத் தேய்க்கவும்.", "t5_t": "உங்களுக்கேற்ப மாற்றுங்கள்", "t5_d": "மொழி, சம்பளம், பகுதிகள், தீம் ஆகியவற்றை இங்கே மாற்றலாம். பதிவுகளைக் காப்புப்பிரதி எடுக்கலாம் அல்லது எல்லாவற்றையும் மீட்டமைக்கலாம்."});
+Object.assign(T.en,{"day": "Day", "viewT": "Choose view", "viewBtn": "Change view", "vd_d": "Entries and spending for one day", "vm_d": "Your month with salary, groups and limits", "vy_d": "Every month of the year side by side", "vr_d": "Pick any two dates on a calendar", "leftD": "Balance for this day", "overD": "Spent more than came in", "emptyD": "Nothing recorded on this day.", "prevD": "Previous day", "nextD": "Next day", "dBudT": "Daily budget", "dBudOf": "{a} spent of {b}", "dBudLeft": "{a} left for this day", "dBudOver": "{a} over the daily budget", "dBudNo": "Set your salary to get a daily budget.", "dBudHow": "What is left of your salary this month, shared across the days left.", "t4_t": "Day, month, year or range", "t4_d": "Tap the date at the top to switch between day, month, year or a date range. Swipe left or right to move."});
+Object.assign(T.ms,{"day": "Hari", "viewT": "Pilih paparan", "viewBtn": "Tukar paparan", "vd_d": "Rekod dan perbelanjaan untuk satu hari", "vm_d": "Bulan anda dengan gaji, kumpulan dan had", "vy_d": "Setiap bulan dalam setahun", "vr_d": "Pilih mana-mana dua tarikh dari kalendar", "leftD": "Baki untuk hari ini", "overD": "Belanja lebih daripada wang masuk", "emptyD": "Tiada rekod pada hari ini.", "prevD": "Hari sebelumnya", "nextD": "Hari seterusnya", "dBudT": "Bajet harian", "dBudOf": "{a} dibelanjakan daripada {b}", "dBudLeft": "Baki {a} untuk hari ini", "dBudOver": "{a} melebihi bajet harian", "dBudNo": "Tetapkan gaji untuk dapat bajet harian.", "dBudHow": "Baki gaji bulan ini dibahagikan dengan hari yang tinggal.", "t4_t": "Hari, bulan, tahun atau julat", "t4_d": "Ketik tarikh di atas untuk tukar antara hari, bulan, tahun atau julat tarikh. Leret kiri atau kanan untuk beralih."});
+Object.assign(T.zh,{"day": "日", "viewT": "选择视图", "viewBtn": "切换视图", "vd_d": "某一天的记录和支出", "vm_d": "本月的工资、组别和限额", "vy_d": "全年每个月一览", "vr_d": "在日历上任选两个日期", "leftD": "当天余额", "overD": "支出多于收入", "emptyD": "这一天没有记录。", "prevD": "前一天", "nextD": "后一天", "dBudT": "每日预算", "dBudOf": "已花 {a} / {b}", "dBudLeft": "当天还剩 {a}", "dBudOver": "超出每日预算 {a}", "dBudNo": "设定工资即可获得每日预算。", "dBudHow": "本月剩余工资平均分配到剩下的天数。", "t4_t": "按日、月、年或时段", "t4_d": "点顶部的日期，可切换日、月、年或日期时段。左右滑动可前后切换。"});
+Object.assign(T.ta,{"day": "நாள்", "viewT": "பார்வையைத் தேர்ந்தெடு", "viewBtn": "பார்வையை மாற்று", "vd_d": "ஒரு நாளின் பதிவுகளும் செலவும்", "vm_d": "சம்பளம், குழுக்கள், வரம்புகளுடன் உங்கள் மாதம்", "vy_d": "ஆண்டின் ஒவ்வொரு மாதமும் ஒரே இடத்தில்", "vr_d": "நாட்காட்டியில் ஏதேனும் இரண்டு தேதிகள்", "leftD": "இந்த நாளின் இருப்பு", "overD": "வரவை விட அதிகச் செலவு", "emptyD": "இந்த நாளில் பதிவுகள் இல்லை.", "prevD": "முந்தைய நாள்", "nextD": "அடுத்த நாள்", "dBudT": "நாள் பட்ஜெட்", "dBudOf": "{b} இல் {a} செலவு", "dBudLeft": "இந்த நாளுக்கு {a} மீதம்", "dBudOver": "நாள் பட்ஜெட்டை விட {a} அதிகம்", "dBudNo": "நாள் பட்ஜெட் பெற சம்பளத்தை அமையுங்கள்.", "dBudHow": "இந்த மாதச் சம்பள மீதி, மீதமுள்ள நாட்களுக்குப் பகிரப்படுகிறது.", "t4_t": "நாள், மாதம், ஆண்டு அல்லது காலம்", "t4_d": "நாள், மாதம், ஆண்டு அல்லது தேதிக் காலத்துக்கு மாற மேலே உள்ள தேதியைத் தட்டுங்கள். நகர இடம் அல்லது வலமாகத் தேய்க்கவும்."});
 const GNX={zh:{n:['必需开支','基本生活所需'],w:['犒赏自己','生活享受与小确幸'],s:['储蓄','应急金和短期目标'],i:['投资','长期增值'],c:['负债还款','债务与分期付款']},
 ta:{n:['தேவைகள்','அடிப்படை வாழ்க்கைச் செலவுகள்'],w:['சுய வெகுமதிகள்','வாழ்க்கை முறையும் மகிழ்ச்சியும்'],s:['சேமிப்பு','அவசரநிதி மற்றும் குறுகிய கால இலக்குகள்'],i:['முதலீடுகள்','நீண்ட கால வளர்ச்சி'],c:['கடப்பாடுகள்','கடன்களும் தவணைகளும்']}};
 const CNX={zh:{housing:['住房','房租、房屋维修、门牌税/地税、Indah Water'],utilities:['水电网','电费（TNB）、水费、网络、电话费'],food:['食品','日常杂货、巴刹、煤气、上班午餐'],transport:['交通',"汽油、过路费（Touch 'n Go）、停车、公共交通、汽车保养"],health:['健康与保障','诊所、药房、牙科、伊斯兰保险或保险'],family:['家庭与照顾','保姆、学费、给父母的家用、宠物'],
@@ -864,6 +908,7 @@ const cleanHome=o=>{const h={order:HOME0.order.slice(),hide:[],start:'month'};if
 const cleanLim=o=>{const r={};if(o&&typeof o==='object')for(const k in o){const id=SUBG[k]?k:LEG[k];if(!id||!LIMG.includes(SUBG[id]))continue;const v=+o[k];if(v>0&&isFinite(v))r[id]=Math.round(v*100)/100}return r};
 
 let items=[],cur='RM',limits={},pal='ocean',mode='local',view='month',month=today().slice(0,7),year=+month.slice(0,4),store=null,edit=null,form={t:'out',g:'n',cat:'food'},lastDel=null,tmr=0,flashId=null,cumData=null;
+let dDay=today();
 let rFrom=today().slice(0,8)+'01',rTo=today(),calM=today().slice(0,7),picking=false,rPre='month';
 let salary=0,payday=25,autoSal=true;
 const cleanSal=o=>{if(!o||typeof o!=='object')return;const a=+o.amt;salary=a>0&&isFinite(a)?Math.round(a*100)/100:0;const d=Math.round(+o.day);payday=d>=1&&d<=31?d:25;autoSal=o.auto!==false};
@@ -910,7 +955,7 @@ function countTo(el,v,f){const from=shown.has(el)?shown.get(el):0;shown.set(el,v
   if(reduce||Math.abs(from-v)<.005){el.textContent=f(v);return}const t0=performance.now(),d=750;
   const step=tm=>{if(el._tok!==tok)return;const k=Math.min(1,(tm-t0)/d),e=1-(1-k)**3;el.textContent=f(from+(v-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let animT=0;
-function animate(dir){const el=view==='month'?$('#vMonth'):view==='year'?$('#vYear'):$('#vRange');if(reduce)return;document.querySelectorAll('main').forEach(m=>m.classList.remove('anim','slide-l','slide-r'));
+function animate(dir){const el=view==='month'?$('#vMonth'):view==='year'?$('#vYear'):view==='day'?$('#vDay'):$('#vRange');if(reduce)return;document.querySelectorAll('main').forEach(m=>m.classList.remove('anim','slide-l','slide-r'));
   void el.offsetWidth;el.classList.add('anim');if(dir)el.classList.add(dir>0?'slide-l':'slide-r');clearTimeout(animT);animT=setTimeout(()=>el.classList.remove('anim','slide-l','slide-r'),1100)}
 function guilloche(){
   let p='';for(let k=0;k<18;k++){let d='';for(let i=0;i<=240;i++){const a=i/240*Math.PI*2,r=92+14*Math.sin(7*a+k*.35)+8*Math.sin(3*a-k*.2);d+=(i?'L':'M')+(120+r*Math.cos(a)).toFixed(1)+','+(120+r*Math.sin(a)).toFixed(1)}p+=`<path d="${d}"/>`}
@@ -962,14 +1007,15 @@ const allocTitle=(tin,tout)=>tin?(tout>tin?t('allocOver',{a:fmt(tout-tin)}):t('a
 function render(dir){
   $('#sample').hidden=true;
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));$('#views').classList.toggle('p1',view==='year');$('#views').classList.toggle('p2',view==='range');
-  $('#vMonth').hidden=view!=='month';$('#vYear').hidden=view!=='year';$('#vRange').hidden=view!=='range';
+  $('#vMonth').hidden=view!=='month';$('#vYear').hidden=view!=='year';$('#vRange').hidden=view!=='range';$('#vDay').hidden=view!=='day';
   const nowM=today().slice(0,7);
   if(view==='month'){const [y,m]=month.split('-').map(Number);setLab(mName(y,m,{month:'long',year:'numeric'}));$('#next').disabled=month>=nowM;$('#prev').setAttribute('aria-label',t('prevM'));$('#next').setAttribute('aria-label',t('nextM'));renderMonth()}
+  else if(view==='day'){setLab((dDay===today()?t('today')+' · ':'')+fd(dDay,dDay.slice(0,4)===today().slice(0,4)?(lang==='ta'?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short'}):{day:'numeric',month:'short',year:'numeric'}));$('#next').disabled=dDay>=today();$('#prev').setAttribute('aria-label',t('prevD'));$('#next').setAttribute('aria-label',t('nextD'));renderDay()}
   else if(view==='range'){setLab(rangeLabel());$('#next').disabled=rTo>=today();$('#prev').setAttribute('aria-label',t('prevR'));$('#next').setAttribute('aria-label',t('nextR'));renderRange()}
   else{setLab(String(year));$('#next').disabled=year>=+nowM.slice(0,4);$('#prev').setAttribute('aria-label',t('prevY'));$('#next').setAttribute('aria-label',t('nextY'));renderYear()}
   if(dir!==undefined)animate(dir);
 }
-function setLab(s){const l=$('#mlabel');if(l.textContent===s)return;l.textContent=s;l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap')}
+function setLab(s){const l=$('#mlabel'),x=$('#mlt');if(x.textContent===s)return;x.textContent=s;l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap')}
 
 function catRows(by,L0,mult,total){
   const keys=[...new Set([...Object.keys(L0),...Object.keys(by).filter(c=>LIMG.includes(SUBG[c]))])];
@@ -1158,10 +1204,11 @@ const csv=rows=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';return [t('csvH
 async function copyRows(rows){try{await navigator.clipboard.writeText(csv(rows));toast(rows.length?t('tCopied',{n:rows.length}):t('tNoCopy'),false)}catch(e){toast(t('tBlocked'),false)}}
 function go(mk){month=mk;view='month';render(0);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 function step(dir){navigated=true;
+  if(view==='day'){const nd=addD(dDay,dir);if(nd>today())return;dDay=nd;render(dir);return}
   if(view==='range'){const n=dayDiff(rFrom,rTo)+1;if(dir>0&&rTo>=today())return;let a=addD(rFrom,dir*n),b=addD(rTo,dir*n);if(b>today()){b=today();a=addD(b,-(n-1))}rFrom=a;rTo=b;rPre='';calM=rTo.slice(0,7);render(dir);return}
   if(view==='year'){const ny=year+dir;if(ny>+today().slice(0,4))return;year=ny;render(dir);return}
   const [y,m]=month.split('-').map(Number),nm=iso(new Date(y,m-1+dir,1)).slice(0,7);if(nm>today().slice(0,7))return;month=nm;render(dir)}
-function setView(v){navigated=true;if(v===view)return;view=v;if(v==='year')year=+month.slice(0,4);if(v==='range')calM=rTo.slice(0,7);render(0)}
+function setView(v){navigated=true;if(v===view)return;view=v;if(v==='year')year=+month.slice(0,4);if(v==='day'&&dDay.slice(0,7)!==month)dDay=month===today().slice(0,7)?today():addD(month+'-01',0);if(v==='range')calM=rTo.slice(0,7);render(0)}
 function setLang(l){if(l===lang)return;lang=l;applyLang();saveSettings();render(0);if($('#hveil').classList.contains('on'))renderOpts();if($('#tveil').classList.contains('on'))renderTheme();if($('#veil').classList.contains('on'))chips()}
 
 /* theme */
@@ -1257,7 +1304,7 @@ $('#cals').onclick=e=>{const b=e.target.closest('.cd');if(!b||b.disabled)return;
 $('#calPrev').onclick=()=>{calM=addM(calM,-1);renderCal()};$('#calNext').onclick=()=>{if(calM<today().slice(0,7)){calM=addM(calM,1);renderCal()}};
 $('#rcopy').onclick=()=>copyRows(items.filter(x=>x.date>=rFrom&&x.date<=rTo));
 $('#views').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
-$('#mlabel').onclick=()=>setView(view==='month'?'year':view==='year'?'range':'month');
+$('#mlabel').onclick=openViews;$('#viewBtn').onclick=openViews;
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#yc').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(b.dataset.m)};
 $('#ytab').onclick=e=>{const b=e.target.closest('button[data-m]');if(b)go(b.dataset.m)};
@@ -1299,6 +1346,30 @@ $('#rsFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
   }catch(err){toast(t('tRestErr'),false)}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 
+/* day view */
+const fmtK=n=>{const a=Math.abs(n);return a>=1000?(a/1000).toLocaleString(loc(),{maximumFractionDigits:1})+'k':Math.round(a).toLocaleString(loc())};
+function renderDay(){const all=data(),td=today(),di=all.filter(x=>x.date===dDay);
+  const tin=di.filter(x=>x.t==='in').reduce((a,x)=>a+x.amt,0),tout=di.filter(x=>x.t==='out').reduce((a,x)=>a+x.amt,0),net=tin-tout,byG=groupBy(di);
+  const bal=all.filter(x=>x.date<=dDay).reduce((a,x)=>a+(x.t==='in'?x.amt:-x.amt),0);
+  setHero(net<-0.004?t('overD'):t('leftD'),net,t('runBal',{a:sgn(bal)+fmt(bal)}),tin,tout,byG);
+  // week strip (Mon-Sun)
+  const [y,m,d]=dDay.split('-').map(Number),wd=(new Date(y,m-1,d).getDay()+6)%7,mon=addD(dDay,-wd),days=Array.from({length:7},(_,i)=>addD(mon,i));
+  const outs=days.map(s=>all.filter(x=>x.date===s&&x.t==='out').reduce((a,x)=>a+x.amt,0)),mx=Math.max(1,...outs);
+  $('#wk').innerHTML=days.map((s,i)=>{const fut=s>td;return `<button type="button" class="wd${s===dDay?' on':''}${s===td?' td':''}" data-d="${s}"${fut?' disabled':''}><span class="wn">${esc(fd(s,{weekday:'narrow'}))}</span><b>${+s.slice(8)}</b><i style="--h:${fut?0:Math.max(outs[i]?8:0,outs[i]/mx*100)}%"></i><small>${outs[i]?esc(fmtK(outs[i])):'·'}</small></button>`}).join('');
+  // daily budget
+  const bv=$('#dbudv');
+  if(!salary){bv.innerHTML=`<div class="sal0"><span class="ci">${ico('Salary')}</span><span><b>${esc(t('dBudT'))}</b><small>${esc(t('dBudNo'))}</small></span><button type="button" class="save" data-sal="1">${esc(t('salSet'))}</button></div>`}
+  else{const mk=dDay.slice(0,7),nd=new Date(y,m,0).getDate(),before=all.filter(x=>x.t==='out'&&x.date.slice(0,7)===mk&&x.date<dDay).reduce((a,x)=>a+x.amt,0),bud=Math.max(0,(salary-before)/(nd-d+1)),over=tout>bud+0.004,p=bud?Math.min(100,tout/bud*100):(tout?100:0);
+    bv.innerHTML=`<div class="salv"><div><div class="salb sora num${over?' neg':''}">${esc(fmt(bud))}</div><div class="sals">${esc(t('dBudOf',{a:fmt(tout),b:fmt(bud)}))}</div></div></div><div class="sbar${over?' over':''}"><i style="width:${p}%"></i></div><p class="note sald">${esc(over?t('dBudOver',{a:fmt(tout-bud)}):t('dBudLeft',{a:fmt(bud-tout)}))} · ${esc(t('dBudHow'))}</p>`}
+  $('#dallocH').textContent=allocTitle(tin,tout);$('#dalloc').innerHTML=allocHTML(tin,tout,byG);
+  $('#dlist').innerHTML=listHTML(di,'emptyD');}
+$('#wk').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const dir=b.dataset.d>dDay?1:-1;dDay=b.dataset.d;render(dir)};
+$('#dbudv').onclick=e=>{if(e.target.closest('[data-sal]'))openSal()};
+/* view picker */
+const VIEWS=[['day','i-flag','day','vd_d'],['month','i-calendar','month','vm_d'],['year','i-hourglass','yearV','vy_d'],['range','i-coins','range','vr_d']];
+function openViews(){$('#vopts').innerHTML=VIEWS.map(([v,ic,k,dk])=>`<button type="button" class="vo${v===view?' on':''}" data-v="${v}"><span class="ci">${v==='day'?'<b class="vday">'+(+dDay.slice(8))+'</b>':`<svg class="ico"><use href="#${ic}"/></svg>`}</span><span><b>${esc(t(k))}</b><small>${esc(t(dk))}</small></span><svg class="ico ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');showVeil('#vveil')}
+$('#vopts').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;closeOne('#vveil');setView(b.dataset.v)};
+
 /* salary */
 function renderSal(tout,isNow,nd,day){const el=$('#sal');$('#salEdit').hidden=!salary;
   if(!salary){el.innerHTML=`<div class="sal0"><span class="ci">${ico('Salary')}</span><span><b>${esc(t('salEmptyT'))}</b><small>${esc(t('salEmptyD'))}</small></span><button type="button" class="save" data-sal="1">${esc(t('salSet'))}</button></div>`;return}
@@ -1323,7 +1394,7 @@ $('#rsAll').onclick=()=>showVeil('#rveil');$('#rsNo').onclick=()=>closeOne('#rve
 $('#rsYes').onclick=()=>{wipeData();lsSave();close();render(0);toast(t('tResetAll'),false)};
 /* tutorial */
 let tourI=0,tourS=[];
-function tourSteps(){const vis=k=>{const b=blk(k);return b&&!b.hidden};return [{k:'w'},vis('salary')&&{k:'1',el:'[data-k="salary"]'},{k:'2',el:'.bar-fixed .in2'},!home.hide.includes('ring')&&{k:'3',el:'#hero'},{k:'4',el:'#views'},{k:'5',el:'#custom'}].filter(Boolean)}
+function tourSteps(){const vis=k=>{const b=blk(k);return b&&!b.hidden};return [{k:'w'},vis('salary')&&{k:'1',el:'[data-k="salary"]'},{k:'2',el:'.bar-fixed .in2'},!home.hide.includes('ring')&&{k:'3',el:'#hero'},{k:'4',el:'#mlabel'},{k:'5',el:'#custom'}].filter(Boolean)}
 function startTour(){close();if(view!=='month'){view='month';month=today().slice(0,7);render(0)}tourS=tourSteps();tourI=0;const T=$('#tour');T.hidden=false;T.classList.remove('bye');showStep()}
 function endTour(){localStorage.setItem(LS+'.tut','1');const T=$('#tour');T.classList.add('bye');setTimeout(()=>{T.hidden=true;T.classList.remove('bye')},reduce?0:300)}
 function showStep(){const st=tourS[tourI],T=$('#tour'),sp=$('#tspot'),cd=$('#tcard'),n=tourS.length;
