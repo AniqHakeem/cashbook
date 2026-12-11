@@ -445,9 +445,53 @@ html:lang(ta) .sora,html:lang(zh) .sora{letter-spacing:0}
 .appb{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.appb .ghost{display:inline-flex;align-items:center;gap:8px;flex:1 1 auto;justify-content:center;cursor:pointer;position:relative;overflow:hidden;font-size:14px}
 .upl input{position:absolute;inset:0;opacity:0;cursor:pointer}.note.ok{color:var(--sl);font-weight:600}
 @media (prefers-reduced-motion:reduce){.inst,.inst.bye{animation:none}}
+
+#splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#fff 0,#e6f1ff 70%);color:#1b4670;animation:spAuto .4s 6s forwards}
+#splash svg{width:128px;height:128px;overflow:visible}
+#splash .arr{transform-origin:256px 256px;animation:spRot 1.4s cubic-bezier(.65,0,.35,1) infinite}
+#splash .coin{transform-origin:256px 256px;animation:spPop .7s cubic-bezier(.3,1.5,.4,1) both}
+#splash b{font-size:30px;letter-spacing:-.02em;animation:spUp .6s .2s both}
+#splash .spb{width:120px;height:4px;border-radius:2px;background:#cfe2f7;overflow:hidden;animation:spUp .6s .35s both}
+#splash .spb i{display:block;height:100%;width:40%;background:#1b4670;border-radius:2px;animation:spBar 1.1s ease-in-out infinite}
+#splash small{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.06em;color:#5c7a98;animation:spUp .6s .45s both}
+#splash.bye{animation:spOut .45s ease forwards}
+@keyframes spRot{to{transform:rotate(360deg)}}@keyframes spPop{from{transform:scale(.3);opacity:0}}@keyframes spUp{from{transform:translateY(12px);opacity:0}}
+@keyframes spBar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}@keyframes spOut{to{opacity:0;transform:scale(1.08);visibility:hidden}}@keyframes spAuto{to{opacity:0;visibility:hidden}}
+body.enter .band{animation:enB .6s cubic-bezier(.2,.9,.25,1) both}body.enter main:not([hidden]){animation:enM .7s .08s cubic-bezier(.2,.9,.25,1) both}
+@keyframes enB{from{transform:translateY(-16px);opacity:.4}}@keyframes enM{from{transform:translateY(18px);opacity:0}}
+.salv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.salb{font-size:clamp(26px,7vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15}.salb.neg{color:var(--red)}
+.sals{color:var(--mute);font-size:14px;margin-top:2px}
+.salr{position:relative;width:64px;height:64px;flex:none}.salr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.salr circle{fill:none;stroke:var(--pan);stroke-width:5}.salr .v{stroke:var(--gs);stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray .8s cubic-bezier(.3,.9,.3,1)}
+.salr b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px}
+.sbar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--gs) 22%,var(--pan));margin-top:12px;overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:5px;background:var(--red);opacity:.85;transform-origin:left;animation:gx .8s cubic-bezier(.3,.9,.3,1) both}.sbar.over{background:var(--red)}
+.sald{margin:10px 0 0}
+.sal0{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:14px;border:1px dashed var(--rule);border-radius:16px}
+.sal0 span:not(.ci){display:flex;flex-direction:column}.sal0 small{color:var(--mute);font-size:14px}.sal0 .save{grid-column:1/-1;height:46px;font-size:16px}
+.sl2{display:flex;flex-direction:column}.sl2 small{color:var(--mute);font-size:13px}.sl2 b{font-weight:600}
+label.setrow{cursor:pointer}
+#salRowBtn{min-width:8em}
+.danger{color:var(--red)!important}.save.danger{background:var(--red);color:#fff!important}
+.rsheet{text-align:center}.rico{width:56px;height:56px;margin:8px auto 6px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+#tour{position:fixed;inset:0;z-index:30}
+.tspot{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgb(5 12 20/.66);transition:left .45s cubic-bezier(.3,.9,.3,1.05),top .45s cubic-bezier(.3,.9,.3,1.05),width .45s cubic-bezier(.3,.9,.3,1.05),height .45s cubic-bezier(.3,.9,.3,1.05);pointer-events:none}
+#tour:not(.w) .tspot::after{content:"";position:absolute;inset:-5px;border-radius:22px;border:2px solid #fff;animation:tpulse 1.6s ease-in-out infinite}
+@keyframes tpulse{50%{inset:-10px;opacity:.35}}
+.tcard{position:fixed;left:16px;right:16px;max-width:400px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 18px 50px rgb(0 0 0/.35);transition:top .45s cubic-bezier(.3,.9,.3,1.05)}
+.tcard.in{animation:tIn .4s cubic-bezier(.3,.9,.3,1.15) both}@keyframes tIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.tcard img{display:block;margin:0 auto 10px;border-radius:14px}#tour.w .tcard{text-align:center}
+.tcard h3{margin:4px 0 6px;font-size:20px}.tcard p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.tstep{display:flex;gap:5px;align-items:center;justify-content:center}.tstep i{width:6px;height:6px;border-radius:3px;background:var(--rule);transition:width .3s,background .3s}.tstep i.on{width:18px;background:var(--sl)}.tstep span{margin-left:8px;font-size:12px;color:var(--mute)}
+#tour:not(.w) .tstep{justify-content:flex-start}
+.tbtns{display:flex;align-items:center;gap:8px}.tbtns .sp{flex:1}.tbtns .save{flex:none;width:auto;height:44px;padding:0 20px;font-size:16px}.tbtns .ghost{height:44px}
+#tour.bye{animation:spAuto .3s forwards}
+@media (prefers-reduced-motion:reduce){#splash .arr,#splash .coin,#splash b,#splash .spb,#splash .spb i,#splash small,body.enter .band,body.enter main,.tcard.in,.tspot::after{animation:none!important}.tspot,.tcard{transition:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 512 512"><g fill="none" stroke="#1b4670" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><g class="arr"><path d="M62.8,307.8 A200,200 0 0 1 389.8,107.4"/><path d="M390.3,35.1 L394.3,111.4 L318.0,115.4"/><path d="M449.2,204.2 A200,200 0 0 1 122.2,404.6"/><path d="M121.7,476.9 L117.7,400.6 L194.0,396.6"/></g><g class="coin"><circle cx="256" cy="256" r="126" fill="#b9dcff" stroke-width="30"/><text x="256" y="259" text-anchor="middle" dominant-baseline="central" font-family="Sora,sans-serif" font-weight="700" font-size="104" letter-spacing="-3" fill="#1b4670" stroke="none">RM</text></g></g></svg><b class="sora">Cash Flow</b><span class="spb"><i></i></span><small>niq4ekims studio</small></div>
 <div id="wpPage" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-Food" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></symbol>
@@ -517,6 +561,7 @@ html:lang(ta) .sora,html:lang(zh) .sora{letter-spacing:0}
 
 <main class="wrap grid" id="vMonth">
   <div class="col" id="colA">
+  <section class="blk salc" data-k="salary"><div class="sh"><h2 class="sora" data-t="salT"></h2><button class="link" id="salEdit" data-t="salEdit"></button></div><div id="sal"></div></section>
   <section class="blk" data-k="alloc"><div class="sh"><h2 class="sora" id="allocH"></h2></div><div id="alloc"></div></section>
   <section class="blk" data-k="limits"><div class="sh"><h2 id="limh" class="sora"></h2><button class="link" id="setLim" data-t="setLim">Set limits</button></div><div class="cats" id="cats"></div></section>
   <section class="blk" data-k="chart"><div class="sh"><h2 id="dayh" class="sora"></h2></div><p class="note" data-t="chartNote"></p><div class="fig" id="cum"><svg aria-hidden="true"></svg></div>
@@ -602,6 +647,7 @@ html:lang(ta) .sora,html:lang(zh) .sora{letter-spacing:0}
   <p class="note" data-t="czD"></p>
   <div class="lbl" data-t="language"></div>
   <div class="seg tseg lang4" id="langSeg" style="margin:6px 0 18px"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ms" lang="ms">Bahasa Melayu</button><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
+  <div class="setrow"><span class="lbl" data-t="salRow"></span><button type="button" class="ghost" id="salRowBtn"></button></div>
   <div class="setrow"><span class="lbl" data-t="currency"></span><select id="cur" data-ta="currency"></select></div>
   <div class="lbl" data-t="bandL"></div><div class="opts" id="hband"></div>
   <div class="lbl" data-t="secsL"></div><div class="opts" id="hsecs"></div>
@@ -609,9 +655,29 @@ html:lang(ta) .sora,html:lang(zh) .sora{letter-spacing:0}
   <div class="lbl" data-t="appT"></div>
   <p class="note" data-t="appD"></p>
   <p class="note ok" id="appSt" hidden data-t="installed"></p>
-  <div class="appb"><button type="button" class="ghost" id="appInst"><svg class="ico"><use href="#i-plus"/></svg><span data-t="inst_b"></span></button><button type="button" class="ghost" id="bkBtn"><svg class="ico"><use href="#i-down"/></svg><span data-t="backup"></span></button><label class="ghost upl"><svg class="ico"><use href="#i-upload"/></svg><span data-t="restore"></span><input type="file" id="rsFile" accept="application/json,.json"></label></div>
+  <div class="appb"><button type="button" class="ghost" id="appInst"><svg class="ico"><use href="#i-plus"/></svg><span data-t="inst_b"></span></button><button type="button" class="ghost" id="bkBtn"><svg class="ico"><use href="#i-down"/></svg><span data-t="backup"></span></button><label class="ghost upl"><svg class="ico"><use href="#i-upload"/></svg><span data-t="restore"></span><input type="file" id="rsFile" accept="application/json,.json"></label><button type="button" class="ghost" id="tourBtn"><svg class="ico"><use href="#i-flag"/></svg><span data-t="tourBtn"></span></button><button type="button" class="ghost danger" id="rsAll"><svg class="ico"><use href="#i-none"/></svg><span data-t="resetAll"></span></button></div>
   <div class="acts"><button type="button" class="ghost" id="hreset" style="height:52px" data-t="reset"></button><button type="button" class="save" id="hdone" data-t="done"></button></div>
 </div></div>
+
+<div class="veil" id="sveil"><form class="sheet" id="ssheet" role="dialog" aria-modal="true" aria-labelledby="sh2" novalidate>
+  <div class="grab"></div>
+  <h2 id="sh2" class="sora" data-t="salSheet"></h2>
+  <p class="note" data-t="salSheetD"></p>
+  <div class="amtin"><span id="scsym"></span><input id="salIn" inputmode="decimal" autocomplete="off" placeholder="0.00" data-ta="salAmt"></div>
+  <p class="err" id="salErr"></p>
+  <div class="setrow"><span class="sl2"><b data-t="payday"></b><small data-t="paydayD"></small></span><select id="payIn" data-ta="payday"></select></div>
+  <label class="setrow"><span class="sl2"><b data-t="autoSal"></b><small data-t="autoSalD"></small></span><input type="checkbox" class="tg" id="autoIn"></label>
+  <div class="acts"><button type="button" class="ghost" id="salRm" style="height:52px" data-t="salRm"></button><button type="submit" class="save" data-t="salSave"></button></div>
+</form></div>
+
+<div class="veil" id="rveil"><div class="sheet rsheet" role="alertdialog" aria-modal="true" aria-labelledby="rh" aria-describedby="rd">
+  <div class="rico"><svg class="ico"><use href="#i-none"/></svg></div>
+  <h2 id="rh" class="sora" data-t="rsT"></h2>
+  <p class="note" id="rd" data-t="rsD"></p>
+  <div class="acts"><button type="button" class="ghost" id="rsNo" style="height:52px" data-t="cancel"></button><button type="button" class="save danger" id="rsYes" data-t="rsGo"></button></div>
+</div></div>
+
+<div id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tct"><img id="timg" src="icons/icon-192.png" alt="" width="56" height="56"><div class="tstep" id="tstep"></div><h3 id="tct" class="sora"></h3><p id="tcd"></p><div class="tbtns"><button type="button" class="link" id="tskip" data-t="tSkip"></button><span class="sp"></span><button type="button" class="ghost" id="tprev" data-t="tPrev"></button><button type="button" class="save" id="tnext"></button></div></div></div>
 
 <div class="veil" id="tveil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="th">
   <div class="grab"></div>
@@ -736,6 +802,10 @@ Object.assign(T.en,{"inst_t": "Install this app", "inst_d": "Add it to your home
 Object.assign(T.ms,{"inst_t": "Pasang aplikasi ini", "inst_d": "Tambah ke skrin utama. Berfungsi tanpa internet dan tiada log masuk.", "inst_b": "Pasang", "inst_ios": "Di iPhone: ketik Kongsi, kemudian Tambah ke Skrin Utama.", "inst_other": "Buka menu pelayar dan pilih Tambah ke skrin utama atau Pasang aplikasi.", "later": "Bukan sekarang", "appT": "Aplikasi dan sandaran", "appD": "Rekod anda disimpan pada telefon ini sahaja. Buat sandaran sebelum memadam aplikasi atau menukar telefon.", "backup": "Sandarkan rekod", "restore": "Pulihkan daripada sandaran", "tBack": "Fail sandaran disimpan", "tRest": "{n} rekod dipulihkan", "tRestErr": "Fail itu bukan sandaran Cash Flow", "installed": "Dipasang pada peranti ini"});
 Object.assign(T.zh,{"inst_t": "安装这个应用", "inst_d": "添加到主屏幕。可离线使用，无需登录。", "inst_b": "安装", "inst_ios": "在 iPhone 上：点“分享”，再点“添加到主屏幕”。", "inst_other": "打开浏览器菜单，选择“添加到主屏幕”或“安装应用”。", "later": "以后再说", "appT": "应用和备份", "appD": "你的记录只保存在这部手机上。删除应用或换手机前，请先备份。", "backup": "备份记录", "restore": "从备份恢复", "tBack": "备份文件已保存", "tRest": "已恢复 {n} 笔记录", "tRestErr": "这个文件不是 Cash Flow 备份", "installed": "已安装在这台设备上"});
 Object.assign(T.ta,{"inst_t": "இந்தச் செயலியை நிறுவுங்கள்", "inst_d": "முகப்புத் திரையில் சேர்க்கவும். இணையம் இல்லாமலும் வேலை செய்யும், உள்நுழைவு தேவையில்லை.", "inst_b": "நிறுவு", "inst_ios": "iPhone இல்: Share ஐத் தட்டி, பின் Add to Home Screen ஐத் தட்டுங்கள்.", "inst_other": "உலாவி மெனுவைத் திறந்து \"முகப்புத் திரையில் சேர்\" அல்லது \"செயலியை நிறுவு\" என்பதைத் தேர்ந்தெடுங்கள்.", "later": "இப்போது வேண்டாம்", "appT": "செயலி மற்றும் காப்புப்பிரதி", "appD": "உங்கள் பதிவுகள் இந்தத் தொலைபேசியில் மட்டுமே சேமிக்கப்படுகின்றன. செயலியை நீக்கும் முன் அல்லது தொலைபேசியை மாற்றும் முன் காப்புப்பிரதி எடுங்கள்.", "backup": "பதிவுகளைக் காப்புப்பிரதி எடு", "restore": "காப்புப்பிரதியிலிருந்து மீட்டெடு", "tBack": "காப்புப்பிரதிக் கோப்பு சேமிக்கப்பட்டது", "tRest": "{n} பதிவுகள் மீட்டெடுக்கப்பட்டன", "tRestErr": "அந்தக் கோப்பு Cash Flow காப்புப்பிரதி அல்ல", "installed": "இந்தச் சாதனத்தில் நிறுவப்பட்டுள்ளது"});
+Object.assign(T.en,{"salT": "Salary balance", "salOf": "of {s} salary · {p}% spent", "salOver": "Spent {a} more than your salary", "salDay": "About {a} a day for the next {n} days", "salDay1": "About {a} for the rest of today", "salSet": "Set salary", "salEdit": "Edit", "salEmptyT": "Track your salary", "salEmptyD": "Enter your monthly salary to see how much is left after spending.", "salSheet": "Monthly salary", "salSheetD": "Your take-home pay each month. This month's spending is taken from it to show what is left.", "salAmt": "Salary amount", "payday": "Payday", "paydayD": "Day of the month you get paid", "autoSal": "Add salary to money in on payday", "autoSalD": "Saves entering it every month", "salRm": "Remove salary", "salSave": "Save salary", "tSal": "Salary saved", "tSalRm": "Salary removed", "autoNote": "Salary (auto)", "o_salary": "Salary balance", "o_salaryD": "What is left of your salary this month", "salRow": "Monthly salary", "notSet": "Not set", "tAutoSal": "Salary {a} added to money in", "resetAll": "Reset all data", "rsT": "Reset all data?", "rsD": "This deletes every entry, your limits and your salary on this phone. Language, currency and theme stay. This can't be undone, so back up first if you want to keep anything.", "rsGo": "Reset all", "tResetAll": "All data cleared", "tourBtn": "Show tutorial again", "tSkip": "Skip", "tPrev": "Back", "tNext": "Next", "tDone": "Let's start", "tStep": "{i} of {n}", "tw_t": "Welcome to Cash Flow", "tw_d": "Track your money in and money out every month. Here is a quick 30-second tour.", "t1_t": "Your salary", "t1_d": "Set your monthly salary to see what is left after spending, and how much you can spend each day.", "t2_t": "Add money in and out", "t2_d": "Tap Money in when you get paid and Money out when you spend. Pick a group and category, then save.", "t3_t": "Your month at a glance", "t3_d": "See what is left this month and how much of your income each group used.", "t4_t": "Month, year or any range", "t4_d": "Switch views to see the whole year or pick dates on a calendar. Swipe left or right to change month.", "t5_t": "Make it yours", "t5_d": "Change language, salary, sections and theme here. You can also back up your records or reset everything."});
+Object.assign(T.ms,{"salT": "Baki gaji", "salOf": "daripada gaji {s} · {p}% dibelanjakan", "salOver": "Berbelanja {a} melebihi gaji", "salDay": "Kira-kira {a} sehari untuk {n} hari lagi", "salDay1": "Kira-kira {a} untuk baki hari ini", "salSet": "Tetapkan gaji", "salEdit": "Edit", "salEmptyT": "Jejak gaji anda", "salEmptyD": "Masukkan gaji bulanan untuk melihat baki selepas berbelanja.", "salSheet": "Gaji bulanan", "salSheetD": "Gaji bersih yang anda terima setiap bulan. Perbelanjaan bulan ini ditolak daripadanya untuk menunjukkan baki.", "salAmt": "Jumlah gaji", "payday": "Hari gaji", "paydayD": "Tarikh gaji masuk setiap bulan", "autoSal": "Masukkan gaji ke wang masuk pada hari gaji", "autoSalD": "Tak perlu masukkan setiap bulan", "salRm": "Buang gaji", "salSave": "Simpan gaji", "tSal": "Gaji disimpan", "tSalRm": "Gaji dibuang", "autoNote": "Gaji (auto)", "o_salary": "Baki gaji", "o_salaryD": "Baki gaji anda bulan ini", "salRow": "Gaji bulanan", "notSet": "Belum ditetapkan", "tAutoSal": "Gaji {a} dimasukkan ke wang masuk", "resetAll": "Set semula semua data", "rsT": "Set semula semua data?", "rsD": "Ini akan memadam semua rekod, had dan gaji anda pada telefon ini. Bahasa, mata wang dan tema dikekalkan. Tindakan ini tidak boleh dibuat asal, jadi buat sandaran dahulu jika mahu simpan.", "rsGo": "Set semula semua", "tResetAll": "Semua data dikosongkan", "tourBtn": "Tunjuk tutorial semula", "tSkip": "Langkau", "tPrev": "Kembali", "tNext": "Seterusnya", "tDone": "Jom mula", "tStep": "{i} daripada {n}", "tw_t": "Selamat datang ke Cash Flow", "tw_d": "Jejak wang masuk dan keluar setiap bulan. Jom tengok cara guna, 30 saat sahaja.", "t1_t": "Gaji anda", "t1_d": "Tetapkan gaji bulanan untuk melihat baki selepas berbelanja dan berapa boleh dibelanjakan sehari.", "t2_t": "Tambah wang masuk dan keluar", "t2_d": "Ketik Wang masuk bila dapat duit, Wang keluar bila berbelanja. Pilih kumpulan dan kategori, kemudian simpan.", "t3_t": "Ringkasan bulan anda", "t3_d": "Lihat baki bulan ini dan berapa banyak pendapatan digunakan oleh setiap kumpulan.", "t4_t": "Bulan, tahun atau julat", "t4_d": "Tukar paparan untuk lihat setahun atau pilih tarikh dari kalendar. Leret kiri atau kanan untuk tukar bulan.", "t5_t": "Ubah ikut citarasa", "t5_d": "Tukar bahasa, gaji, bahagian dan tema di sini. Anda juga boleh buat sandaran atau set semula semua data."});
+Object.assign(T.zh,{"salT": "工资余额", "salOf": "工资 {s} · 已花 {p}%", "salOver": "比工资多花了 {a}", "salDay": "接下来 {n} 天，每天约 {a}", "salDay1": "今天余下可用约 {a}", "salSet": "设定工资", "salEdit": "编辑", "salEmptyT": "追踪你的工资", "salEmptyD": "输入每月工资，看看花费后还剩多少。", "salSheet": "每月工资", "salSheetD": "每月实际到手的工资。本月支出会从中扣除，显示剩余金额。", "salAmt": "工资金额", "payday": "发薪日", "paydayD": "每月几号发工资", "autoSal": "发薪日自动记入收入", "autoSalD": "不用每个月手动输入", "salRm": "移除工资", "salSave": "保存工资", "tSal": "工资已保存", "tSalRm": "工资已移除", "autoNote": "工资（自动）", "o_salary": "工资余额", "o_salaryD": "本月工资还剩多少", "salRow": "每月工资", "notSet": "未设定", "tAutoSal": "已把工资 {a} 记入收入", "resetAll": "重置所有数据", "rsT": "要重置所有数据吗？", "rsD": "这会删除这部手机上的所有记录、限额和工资。语言、货币和主题会保留。此操作无法撤销，如需保留请先备份。", "rsGo": "全部重置", "tResetAll": "所有数据已清除", "tourBtn": "再看一次教程", "tSkip": "跳过", "tPrev": "上一步", "tNext": "下一步", "tDone": "开始使用", "tStep": "{i}/{n}", "tw_t": "欢迎使用 Cash Flow", "tw_d": "记录每个月的收入和支出。花 30 秒快速了解一下吧。", "t1_t": "你的工资", "t1_d": "设定每月工资，就能看到花费后还剩多少，以及每天大约可以花多少。", "t2_t": "记录收入和支出", "t2_d": "收到钱时点“收入”，花钱时点“支出”。选好组别和类别，然后保存。", "t3_t": "本月概览", "t3_d": "查看本月余额，以及每个组别用了多少收入。", "t4_t": "按月、按年或任意时段", "t4_d": "切换查看全年，或用日历选日期。左右滑动可切换月份。", "t5_t": "个性化设置", "t5_d": "在这里更改语言、工资、显示板块和主题，也可以备份记录或重置所有数据。"});
+Object.assign(T.ta,{"salT": "சம்பள இருப்பு", "salOf": "{s} சம்பளத்தில் · {p}% செலவு", "salOver": "சம்பளத்தை விட {a} அதிகம் செலவு", "salDay": "அடுத்த {n} நாட்களுக்கு நாளொன்றுக்கு சுமார் {a}", "salDay1": "இன்றைய மீதிக்கு சுமார் {a}", "salSet": "சம்பளத்தை அமை", "salEdit": "திருத்து", "salEmptyT": "உங்கள் சம்பளத்தைக் கண்காணியுங்கள்", "salEmptyD": "செலவுக்குப் பிறகு எவ்வளவு மீதம் என்று பார்க்க மாதச் சம்பளத்தை உள்ளிடுங்கள்.", "salSheet": "மாதச் சம்பளம்", "salSheetD": "ஒவ்வொரு மாதமும் நீங்கள் கையில் பெறும் சம்பளம். இந்த மாதச் செலவு அதிலிருந்து கழிக்கப்பட்டு மீதம் காட்டப்படும்.", "salAmt": "சம்பளத் தொகை", "payday": "சம்பள நாள்", "paydayD": "ஒவ்வொரு மாதமும் சம்பளம் வரும் தேதி", "autoSal": "சம்பள நாளில் தானாக வரவில் சேர்", "autoSalD": "ஒவ்வொரு மாதமும் உள்ளிடத் தேவையில்லை", "salRm": "சம்பளத்தை அகற்று", "salSave": "சம்பளத்தைச் சேமி", "tSal": "சம்பளம் சேமிக்கப்பட்டது", "tSalRm": "சம்பளம் அகற்றப்பட்டது", "autoNote": "சம்பளம் (தானியங்கி)", "o_salary": "சம்பள இருப்பு", "o_salaryD": "இந்த மாதம் சம்பளத்தில் மீதமுள்ளது", "salRow": "மாதச் சம்பளம்", "notSet": "அமைக்கப்படவில்லை", "tAutoSal": "சம்பளம் {a} வரவில் சேர்க்கப்பட்டது", "resetAll": "எல்லாத் தரவையும் மீட்டமை", "rsT": "எல்லாத் தரவையும் மீட்டமைக்கவா?", "rsD": "இந்தத் தொலைபேசியில் உள்ள எல்லாப் பதிவுகள், வரம்புகள், சம்பளம் நீக்கப்படும். மொழி, நாணயம், தீம் அப்படியே இருக்கும். இதைத் திரும்பப் பெற முடியாது, எனவே வேண்டுமானால் முதலில் காப்புப்பிரதி எடுங்கள்.", "rsGo": "எல்லாவற்றையும் மீட்டமை", "tResetAll": "எல்லாத் தரவும் அழிக்கப்பட்டது", "tourBtn": "பயிற்சியை மீண்டும் காட்டு", "tSkip": "தவிர்", "tPrev": "பின்", "tNext": "அடுத்து", "tDone": "தொடங்குவோம்", "tStep": "{i} / {n}", "tw_t": "Cash Flow க்கு வரவேற்கிறோம்", "tw_d": "ஒவ்வொரு மாதமும் வரவு, செலவைக் கண்காணியுங்கள். 30 வினாடி சுற்றுப்பார்வை பார்ப்போம்.", "t1_t": "உங்கள் சம்பளம்", "t1_d": "மாதச் சம்பளத்தை அமைத்தால், செலவுக்குப் பிறகு மீதமும் நாளொன்றுக்கு எவ்வளவு செலவிடலாம் என்பதும் தெரியும்.", "t2_t": "வரவு, செலவைச் சேருங்கள்", "t2_d": "பணம் வந்தால் \"வரவு\", செலவு செய்தால் \"செலவு\" தட்டுங்கள். குழுவையும் வகையையும் தேர்ந்தெடுத்துச் சேமியுங்கள்.", "t3_t": "உங்கள் மாதம் ஒரே பார்வையில்", "t3_d": "இந்த மாத இருப்பையும் ஒவ்வொரு குழுவும் எவ்வளவு வருமானத்தைப் பயன்படுத்தியது என்பதையும் பாருங்கள்.", "t4_t": "மாதம், ஆண்டு அல்லது எந்தக் காலமும்", "t4_d": "முழு ஆண்டைப் பார்க்க அல்லது நாட்காட்டியில் தேதிகளைத் தேர்ந்தெடுக்கப் பார்வையை மாற்றுங்கள். மாதம் மாற்ற இடம் அல்லது வலமாகத் தேய்க்கவும்.", "t5_t": "உங்களுக்கேற்ப மாற்றுங்கள்", "t5_d": "மொழி, சம்பளம், பகுதிகள், தீம் ஆகியவற்றை இங்கே மாற்றலாம். பதிவுகளைக் காப்புப்பிரதி எடுக்கலாம் அல்லது எல்லாவற்றையும் மீட்டமைக்கலாம்."});
 const GNX={zh:{n:['必需开支','基本生活所需'],w:['犒赏自己','生活享受与小确幸'],s:['储蓄','应急金和短期目标'],i:['投资','长期增值'],c:['负债还款','债务与分期付款']},
 ta:{n:['தேவைகள்','அடிப்படை வாழ்க்கைச் செலவுகள்'],w:['சுய வெகுமதிகள்','வாழ்க்கை முறையும் மகிழ்ச்சியும்'],s:['சேமிப்பு','அவசரநிதி மற்றும் குறுகிய கால இலக்குகள்'],i:['முதலீடுகள்','நீண்ட கால வளர்ச்சி'],c:['கடப்பாடுகள்','கடன்களும் தவணைகளும்']}};
 const CNX={zh:{housing:['住房','房租、房屋维修、门牌税/地税、Indah Water'],utilities:['水电网','电费（TNB）、水费、网络、电话费'],food:['食品','日常杂货、巴刹、煤气、上班午餐'],transport:['交通',"汽油、过路费（Touch 'n Go）、停车、公共交通、汽车保养"],health:['健康与保障','诊所、药房、牙科、伊斯兰保险或保险'],family:['家庭与照顾','保姆、学费、给父母的家用、宠物'],
@@ -763,8 +833,8 @@ const CURS=['RM','$','€','£','S$','Rp','₹','¥','฿','₱'];
 const PALS=[['ocean','#0b3141','#176580'],['plum','#2a1334','#62307a'],['forest','#0c2a1f','#1f6146'],['graphite','#14171b','#3a434e']];
 const WPS=[['aurora','linear-gradient(160deg,#0b1d3a,#123c69 40%,#1d8a7a 72%,#9be7c4)'],['sunset','linear-gradient(165deg,#1f1147,#6b2a6e 40%,#e0605a 75%,#f6b26b)'],['gold','linear-gradient(150deg,#1a1408,#5b4510 45%,#c9a24a 80%,#f3dd9a)'],['candy','radial-gradient(at 10% 10%,#ff9ad5,transparent 50%),radial-gradient(at 90% 20%,#8fd3ff,transparent 50%),radial-gradient(at 50% 95%,#b28dff,transparent 55%),#3b2a6b'],['midnight','radial-gradient(circle at 80% 15%,#3a4a8a,transparent 45%),radial-gradient(circle at 10% 90%,#1d3b5a,transparent 50%),linear-gradient(180deg,#05070f,#141a33)']];
 const SAMPLE_LIM={food:600,transport:300,utilities:250,dining:250,shopping:300,entertainment:120,credit:200};
-const SECS=['alloc','limits','chart','entries'],BAND=['ring','pills','balance'];
-const HOME0={order:['alloc','limits','chart','entries'],hide:[],start:'month'};
+const SECS=['salary','alloc','limits','chart','entries'],BAND=['ring','pills','balance'];
+const HOME0={order:['salary','alloc','limits','chart','entries'],hide:[],start:'month'};
 const LS='cashbook.v1';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad=n=>String(n).padStart(2,'0');
@@ -790,19 +860,21 @@ const cleanWp=o=>{const w={kind:'none',preset:'aurora',img:null,dim:.4,scope:'ba
   if(['none','preset','image'].includes(o.kind))w.kind=o.kind;if(WPS.some(x=>x[0]===o.preset))w.preset=o.preset;
   if(o.img&&typeof o.img==='object'){const u=String(o.img.url||'');if(o.img.local)w.img={local:true,id:'',url:u.startsWith('data:')&&okUrl(u)?u:''};else if(okUrl(u)&&!u.startsWith('data:'))w.img={local:false,id:String(o.img.id||'').slice(0,120),url:u}}
   const d=+o.dim;if(d>=0&&d<=.8)w.dim=d;if(o.scope==='page')w.scope='page';if(w.kind==='image'&&!w.img)w.kind='none';return w};
-const cleanHome=o=>{const h={order:HOME0.order.slice(),hide:[],start:'month'};if(o&&typeof o==='object'){if(Array.isArray(o.order)){let ord=o.order.filter(k=>SECS.includes(k));if(!ord.includes('alloc'))ord.unshift('alloc');h.order=[...new Set([...ord,...HOME0.order])]}if(Array.isArray(o.hide))h.hide=o.hide.filter(k=>SECS.includes(k)||BAND.includes(k));if(o.start==='year')h.start='year'}return h};
+const cleanHome=o=>{const h={order:HOME0.order.slice(),hide:[],start:'month'};if(o&&typeof o==='object'){if(Array.isArray(o.order)){let ord=o.order.filter(k=>SECS.includes(k));if(!ord.includes('alloc'))ord.unshift('alloc');if(!ord.includes('salary'))ord.unshift('salary');h.order=[...new Set([...ord,...HOME0.order])]}if(Array.isArray(o.hide))h.hide=o.hide.filter(k=>SECS.includes(k)||BAND.includes(k));if(o.start==='year')h.start='year'}return h};
 const cleanLim=o=>{const r={};if(o&&typeof o==='object')for(const k in o){const id=SUBG[k]?k:LEG[k];if(!id||!LIMG.includes(SUBG[id]))continue;const v=+o[k];if(v>0&&isFinite(v))r[id]=Math.round(v*100)/100}return r};
 
 let items=[],cur='RM',limits={},pal='ocean',mode='local',view='month',month=today().slice(0,7),year=+month.slice(0,4),store=null,edit=null,form={t:'out',g:'n',cat:'food'},lastDel=null,tmr=0,flashId=null,cumData=null;
 let rFrom=today().slice(0,8)+'01',rTo=today(),calM=today().slice(0,7),picking=false,rPre='month';
+let salary=0,payday=25,autoSal=true;
+const cleanSal=o=>{if(!o||typeof o!=='object')return;const a=+o.amt;salary=a>0&&isFinite(a)?Math.round(a*100)/100:0;const d=Math.round(+o.day);payday=d>=1&&d<=31?d:25;autoSal=o.auto!==false};
 let home=cleanHome(),navigated=false,wp=cleanWp(),custom='#c2410c',fxOn=true,statusKey='stLoad';
 
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'{}');if(Array.isArray(v.items))items=v.items.filter(x=>x&&x.id&&isFinite(x.amt));if(CURS.includes(v.cur))cur=v.cur;limits=cleanLim(v.limits);
   if(PALS.some(p=>p[0]===v.pal)||v.pal==='custom')pal=v.pal;if(/^#[0-9a-f]{6}$/i.test(v.custom))custom=v.custom;if(typeof v.fx==='boolean')fxOn=v.fx;if(LANGS.includes(v.lang))lang=v.lang;
   wp=cleanWp(v.wp);if(wp.img&&wp.img.local){const u=localStorage.getItem(LS+'.wpimg')||'';if(okUrl(u)&&u.startsWith('data:'))wp.img.url=u;else{wp.img=null;if(wp.kind==='image')wp.kind='none'}}
-  home=cleanHome(v.home);if(v.mode)mode=v.mode}catch(e){}}
+  home=cleanHome(v.home);cleanSal(v.sal);if(v.mode)mode=v.mode}catch(e){}}
 const wpOut=()=>({...wp,img:wp.img?(wp.img.local?{local:true,id:'',url:''}:wp.img):null});
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({items,cur,limits,pal,home,custom,fx:fxOn,wp:wpOut(),lang,mode}))}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({items,cur,limits,pal,home,custom,fx:fxOn,wp:wpOut(),lang,mode,sal:{amt:salary,day:payday,auto:autoSal}}))}catch(e){}}
 const fmt=n=>cur+' '+Math.abs(n).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=n=>cur+' '+Math.round(Math.abs(n)).toLocaleString(loc());
 const sgn=n=>n<-0.004?'−':'';
@@ -825,8 +897,8 @@ function sampleItems(){
   [['out',32.5,'food','Groceries',2],['out',60,'transport','Petrol',3],['out',165,'utilities','TNB',5],['out',182,'food','Wet market',6],['in',250,'Side income','',8],['out',289.9,'shopping','',9],['out',55,'entertainment','Netflix',10],['out',48,'dining','',11],['out',45,'health','',12],['out',96,'dining','',13]].forEach(r=>add(r[0],r[1],r[2],r[3],at(r[4])));
   return out;
 }
-const data=()=>items.length?items:sampleItems();
-const lims=()=>items.length||Object.keys(limits).length?limits:SAMPLE_LIM;
+const data=()=>items;
+const lims=()=>limits;
 const inMonth=(x,mk)=>x.date.slice(0,7)===mk;
 const spentBy=(arr,mk)=>{const r={};arr.forEach(x=>{if(x.t==='out'&&(!mk||inMonth(x,mk))){const c=catOf(x);r[c]=(r[c]||0)+x.amt}});return r};
 const groupBy=arr=>{const r={};arr.forEach(x=>{if(x.t==='out'){const g=grpOf(x);r[g]=(r[g]||0)+x.amt}});return r};
@@ -888,7 +960,7 @@ function allocHTML(tin,tout,byG){
 const allocTitle=(tin,tout)=>tin?(tout>tin?t('allocOver',{a:fmt(tout-tin)}):t('allocUsed',{p:Math.round(tout/tin*100)})):(tout?t('allocNoInc'):t('allocT'));
 
 function render(dir){
-  $('#sample').hidden=items.length>0;
+  $('#sample').hidden=true;
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));$('#views').classList.toggle('p1',view==='year');$('#views').classList.toggle('p2',view==='range');
   $('#vMonth').hidden=view!=='month';$('#vYear').hidden=view!=='year';$('#vRange').hidden=view!=='range';
   const nowM=today().slice(0,7);
@@ -935,6 +1007,7 @@ function renderMonth(){
   const tin=mi.filter(x=>x.t==='in').reduce((a,x)=>a+x.amt,0),tout=mi.filter(x=>x.t==='out').reduce((a,x)=>a+x.amt,0),net=tin-tout,byG=groupBy(mi);
   const bal=all.filter(x=>x.date.slice(0,7)<=month).reduce((a,x)=>a+(x.t==='in'?x.amt:-x.amt),0);
   setHero(net<-0.004?t('overM'):t('left'),net,t('runBal',{a:sgn(bal)+fmt(bal)}),tin,tout,byG);
+  renderSal(tout,month===td.slice(0,7),new Date(y,m,0).getDate(),+td.slice(8));
   $('#allocH').textContent=allocTitle(tin,tout);$('#alloc').innerHTML=allocHTML(tin,tout,byG);
   const by=spentBy(mi),ov=overs(by,L0),lt=Object.values(L0).reduce((a,v)=>a+v,0);
   const spend=mi.filter(x=>x.t==='out'&&SPEND.includes(grpOf(x))).reduce((a,x)=>a+x.amt,0);
@@ -1141,7 +1214,7 @@ function renderOpts(moved){
   $('#hsecs').innerHTML=home.order.map((k,i,a)=>optRow(k,true,i,a.length)).join('');
   document.querySelectorAll('#hstart button').forEach(b=>b.classList.toggle('on',b.dataset.s===home.start));$('#hstart').classList.toggle('r',home.start==='year');
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));{const i=LANGS.indexOf(lang),S=$('#langSeg').style;S.setProperty('--x',i%2);S.setProperty('--y',i>>1)}
-  $('#cur').value=cur;
+  $('#cur').value=cur;$('#salRowBtn').textContent=salary?fmt(salary):t('notSet');
   if(moved){const r=document.querySelector('#hsecs .opt[data-k="'+moved+'"]');if(r){r.classList.add('moved');const f=r.querySelector('[data-mv="'+movedDir+'"]');(f&&!f.disabled?f:r.querySelector('.mv button:not([disabled])'))?.focus()}}
 }
 function homeChanged(k){saveSettings();layoutHome();if(k){const e=blk(k);if(e&&!e.hidden){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}drawCum()}
@@ -1210,10 +1283,10 @@ function showInst(){const el=document.getElementById('inst');if(!el)return;const
   document.getElementById('appInst').hidden=sa;document.getElementById('appSt').hidden=!sa}
 async function doInstall(){if(deferred){const d=deferred;deferred=null;d.prompt();try{await d.userChoice}catch(e){}showInst()}else toast(instText(),false)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInst()});
-addEventListener('appinstalled',()=>{deferred=null;localStorage.setItem(LS+'.instx','1');showInst();toast(t('installed'),false)});
+addEventListener('appinstalled',()=>{deferred=null;localStorage.setItem(LS+'.instx','1');wipeData();localStorage.removeItem(LS+'.tut');lsSave();render(0);showInst();toast(t('installed'),false)});
 $('#instGo').onclick=doInstall;$('#appInst').onclick=doInstall;
 $('#instX').onclick=()=>{localStorage.setItem(LS+'.instx','1');const el=$('#inst');el.classList.add('bye');setTimeout(showInst,320)};
-$('#bkBtn').onclick=async()=>{const body=JSON.stringify({app:'cashbook',v:1,saved:new Date().toISOString(),items,settings:{cur,limits,pal,custom,home,lang,fx:fxOn}},null,1);
+$('#bkBtn').onclick=async()=>{const body=JSON.stringify({app:'cashbook',v:1,saved:new Date().toISOString(),items,settings:{cur,limits,pal,custom,home,lang,fx:fxOn,sal:{amt:salary,day:payday,auto:autoSal}}},null,1);
   const name='cashflow-backup-'+today()+'.json',file=new File([body],name,{type:'application/json'});
   if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});toast(t('tBack'),false)}catch(e){if(e.name!=='AbortError')dl()}return}
   dl();function dl(){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(t('tBack'),false)}};
@@ -1221,12 +1294,59 @@ $('#rsFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
   try{const o=JSON.parse(await f.text());if(!o||o.app!=='cashbook'||!Array.isArray(o.items))throw 0;
     const ok=o.items.filter(x=>x&&typeof x.id==='string'&&(x.t==='in'||x.t==='out')&&isFinite(+x.amt)&&+x.amt>0&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.cat==='string').map(x=>({id:x.id,t:x.t,amt:Math.round(+x.amt*100)/100,cat:x.cat,note:String(x.note||'').slice(0,200),date:x.date,ts:+x.ts||Date.now()}));
     const m=new Map(items.map(x=>[x.id,x]));ok.forEach(x=>m.set(x.id,x));items=[...m.values()];
-    const st=o.settings||{};if(CURS.includes(st.cur))cur=st.cur;if(st.limits)limits=cleanLim(st.limits);if(PALS.some(p=>p[0]===st.pal)||st.pal==='custom')pal=st.pal;if(/^#[0-9a-f]{6}$/i.test(st.custom))custom=st.custom;if(st.home)home=cleanHome(st.home);if(LANGS.includes(st.lang))lang=st.lang;if(typeof st.fx==='boolean')fxOn=st.fx;
+    const st=o.settings||{};if(CURS.includes(st.cur))cur=st.cur;if(st.limits)limits=cleanLim(st.limits);if(PALS.some(p=>p[0]===st.pal)||st.pal==='custom')pal=st.pal;if(/^#[0-9a-f]{6}$/i.test(st.custom))custom=st.custom;if(st.home)home=cleanHome(st.home);if(LANGS.includes(st.lang))lang=st.lang;if(typeof st.fx==='boolean')fxOn=st.fx;if(st.sal)cleanSal(st.sal);
     lsSave();applyPal();applyWp();applyLang();$('#cur').value=cur;layoutHome();render(0);renderOpts();toast(t('tRest',{n:ok.length}),false)
   }catch(err){toast(t('tRestErr'),false)}};
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-lsLoad();applyPal();applyWp();guilloche();applyLang();$('#cur').value=cur;view=home.start;if(view==='year')year=+month.slice(0,4);layoutHome();render(0);
+/* salary */
+function renderSal(tout,isNow,nd,day){const el=$('#sal');$('#salEdit').hidden=!salary;
+  if(!salary){el.innerHTML=`<div class="sal0"><span class="ci">${ico('Salary')}</span><span><b>${esc(t('salEmptyT'))}</b><small>${esc(t('salEmptyD'))}</small></span><button type="button" class="save" data-sal="1">${esc(t('salSet'))}</button></div>`;return}
+  const left=salary-tout,over=left<-0.004,p=Math.min(100,Math.round(tout/salary*100)),dl=nd-day+1;
+  const tip=over?'':(isNow&&left>0.004?(dl>1?t('salDay',{a:fmt(left/dl),n:dl}):t('salDay1',{a:fmt(left)})):'');
+  el.innerHTML=`<div class="salv"><div><div class="salb sora num${over?' neg':''}">${over?'−':''}${esc(fmt(left))}</div><div class="sals">${esc(over?t('salOver',{a:fmt(-left)}):t('salOf',{s:fmt(salary),p}))}</div></div><div class="salr" style="--p:${Math.max(0,100-p)}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" pathLength="100"/></svg><b class="num">${Math.max(0,100-p)}%</b></div></div><div class="sbar${over?' over':''}"><i style="width:${p}%"></i></div>${tip?`<p class="note sald">${esc(tip)}</p>`:''}`}
+function autoSalary(){if(!(salary>0&&autoSal))return null;const td=today(),mk=td.slice(0,7),[y,m]=mk.split('-').map(Number),d=Math.min(payday,new Date(y,m,0).getDate());
+  if(+td.slice(8)<d||items.some(x=>x.t==='in'&&x.cat==='Salary'&&x.date.slice(0,7)===mk))return null;
+  const it={id:newId(),t:'in',amt:salary,cat:'Salary',note:t('autoNote'),date:mk+'-'+pad(d),ts:Date.now(),auto:true};items.push(it);persist(it);return it}
+function closeOne(id){const v=$(id);if(reduce){v.classList.remove('on');return}v.classList.add('closing');setTimeout(()=>{if(v.classList.contains('closing'))v.classList.remove('on','closing')},220)}
+function openSal(){$('#scsym').textContent=cur;$('#salIn').value=salary?salary.toFixed(2):'';$('#salErr').textContent='';
+  $('#payIn').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}"${i+1===payday?' selected':''}>${i+1}</option>`).join('');$('#autoIn').checked=autoSal;$('#salRm').hidden=!salary;
+  showVeil('#sveil');setTimeout(()=>$('#salIn').focus(),60)}
+$('#ssheet').onsubmit=e=>{e.preventDefault();const a=parseFloat($('#salIn').value.replace(/,/g,''));if(!(a>0)||!isFinite(a)){$('#salErr').textContent=t('errAmt');$('#salIn').focus();return}
+  salary=Math.round(a*100)/100;payday=+$('#payIn').value||25;autoSal=$('#autoIn').checked;saveSettings();closeOne('#sveil');const it=autoSalary();render(0);renderOpts();
+  toast(it?t('tAutoSal',{a:fmt(it.amt)}):t('tSal'),false);const b=blk('salary');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}};
+$('#salRm').onclick=()=>{salary=0;saveSettings();closeOne('#sveil');render(0);renderOpts();toast(t('tSalRm'),false)};
+$('#sal').onclick=e=>{if(e.target.closest('[data-sal]'))openSal()};$('#salEdit').onclick=openSal;$('#salRowBtn').onclick=openSal;
+/* reset all */
+function wipeData(){items=[];limits={};salary=0;payday=25;autoSal=true;lastDel=null}
+$('#rsAll').onclick=()=>showVeil('#rveil');$('#rsNo').onclick=()=>closeOne('#rveil');
+$('#rsYes').onclick=()=>{wipeData();lsSave();close();render(0);toast(t('tResetAll'),false)};
+/* tutorial */
+let tourI=0,tourS=[];
+function tourSteps(){const vis=k=>{const b=blk(k);return b&&!b.hidden};return [{k:'w'},vis('salary')&&{k:'1',el:'[data-k="salary"]'},{k:'2',el:'.bar-fixed .in2'},!home.hide.includes('ring')&&{k:'3',el:'#hero'},{k:'4',el:'#views'},{k:'5',el:'#custom'}].filter(Boolean)}
+function startTour(){close();if(view!=='month'){view='month';month=today().slice(0,7);render(0)}tourS=tourSteps();tourI=0;const T=$('#tour');T.hidden=false;T.classList.remove('bye');showStep()}
+function endTour(){localStorage.setItem(LS+'.tut','1');const T=$('#tour');T.classList.add('bye');setTimeout(()=>{T.hidden=true;T.classList.remove('bye')},reduce?0:300)}
+function showStep(){const st=tourS[tourI],T=$('#tour'),sp=$('#tspot'),cd=$('#tcard'),n=tourS.length;
+  $('#tct').textContent=t(st.k==='w'?'tw_t':'t'+st.k+'_t');$('#tcd').textContent=t(st.k==='w'?'tw_d':'t'+st.k+'_d');
+  $('#tstep').innerHTML=tourS.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')+`<span>${esc(t('tStep',{i:tourI+1,n}))}</span>`;
+  $('#tprev').hidden=tourI===0;$('#tnext').textContent=t(tourI===n-1?'tDone':'tNext');$('#tskip').hidden=tourI===n-1;$('#timg').hidden=st.k!=='w';T.classList.toggle('w',st.k==='w');
+  cd.classList.remove('in');void cd.offsetWidth;cd.classList.add('in');
+  if(st.k==='w'){sp.style.cssText=`left:50%;top:50%;width:0;height:0`;cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';$('#tnext').focus();return}
+  const el=document.querySelector(st.el);const fixed=getComputedStyle(el.closest('.bar-fixed')||el).position==='fixed';
+  if(!fixed){const r0=el.getBoundingClientRect();if(el.closest('header'))scrollTo(0,0);else if(r0.top<80||r0.bottom>innerHeight-260)scrollTo(0,scrollY+r0.top-Math.max(90,(innerHeight-r0.height)/2-60))}
+  requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),pd=8,top=Math.max(4,r.top-pd),h=Math.min(r.height+pd*2,innerHeight-top-4);
+    sp.style.cssText=`left:${r.left-pd}px;top:${top}px;width:${r.width+pd*2}px;height:${h}px`;
+    const ch=cd.offsetHeight,below=top+h+14,above=top-ch-14;cd.style.top=(below+ch<innerHeight-8?below:Math.max(8,above))+'px';$('#tnext').focus()})}
+$('#tnext').onclick=()=>{if(tourI<tourS.length-1){tourI++;showStep()}else endTour()};$('#tprev').onclick=()=>{if(tourI>0){tourI--;showStep()}};$('#tskip').onclick=endTour;
+$('#tourBtn').onclick=()=>{close();setTimeout(startTour,reduce?0:260)};
+addEventListener('resize',()=>{if(!$('#tour').hidden)showStep()});
+addEventListener('keydown',e=>{if($('#tour').hidden)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')$('#tnext').click();else if(e.key==='ArrowLeft')$('#tprev').click()});
+/* splash */
+function hideSplash(){const sp=$('#splash');if(!sp)return;const wait=Math.max(0,(reduce?300:1500)-performance.now());
+  setTimeout(()=>{sp.classList.add('bye');document.body.classList.add('enter');setTimeout(()=>{sp.remove();const it=autoAdded;if(it)toast(t('tAutoSal',{a:fmt(it.amt)}),false);if(localStorage.getItem(LS+'.tut')!=='1')startTour()},reduce?0:450)},wait)}
+let autoAdded=null;
+
+lsLoad();autoAdded=autoSalary();applyPal();applyWp();guilloche();applyLang();$('#cur').value=cur;view=home.start;if(view==='year')year=+month.slice(0,4);layoutHome();render(0);hideSplash();
 
 (async()=>{
   const tm=setTimeout(()=>setStatus('stErr'),10000);
