@@ -9,6 +9,7 @@ CASH FLOW — cara kongsi dengan keluarga
      (index.html, sw.js, manifest.webmanifest, folder icons)
    - Settings > Pages > Branch: main > Save
    - Tunggu 1-2 minit. Pautan: https://NAMA-ANDA.github.io/cashbook/
+   (laman web Cash Flow; aplikasi di /cashbook/app/)
 
 2) HANTAR PAUTAN itu ke grup WhatsApp keluarga.
    Keluarga TIDAK perlu daftar, log masuk atau melanggan.

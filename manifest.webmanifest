@@ -2,7 +2,7 @@
   "name": "Cash Flow",
   "short_name": "Cash Flow",
   "description": "Track money in and money out every month. Works offline, no login.",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -29,6 +29,48 @@
       "src": "icons/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "Money in",
+      "short_name": "Money in",
+      "description": "Add money in",
+      "url": "./app/?add=in",
+      "icons": [
+        {
+          "src": "icons/sc-in.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Money out",
+      "short_name": "Money out",
+      "description": "Add money out",
+      "url": "./app/?add=out",
+      "icons": [
+        {
+          "src": "icons/sc-out.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "This year",
+      "short_name": "This year",
+      "description": "See the whole year",
+      "url": "./app/?view=year",
+      "icons": [
+        {
+          "src": "icons/sc-year.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
